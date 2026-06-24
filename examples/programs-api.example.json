@@ -1,0 +1,133 @@
+{
+  "docType": "api-endpoint-overview",
+  "schemaVersion": 1,
+  "title": "Programs API",
+  "subtitle": "Endpoint overview cards for program management",
+  "source": {
+    "files": [
+      "src/Api/ProgramsController.cs",
+      "src/Application/Programs/IProgramManager.cs"
+    ],
+    "generatedFrom": "Example only"
+  },
+  "endpoints": [
+    {
+      "id": "create-program",
+      "method": "POST",
+      "path": "/api/v2/workspaces/{workspaceId}/programs",
+      "operation": {
+        "controller": "ProgramsController",
+        "handler": "CreateProgramAsync",
+        "manager": "IProgramManager",
+        "managerMethod": "CreateProgramAsync"
+      },
+      "routeParams": [
+        {
+          "name": "workspaceId",
+          "type": "string",
+          "required": true,
+          "description": "Workspace.Id"
+        }
+      ],
+      "auth": {
+        "summary": "Feature flag and create right are required.",
+        "checks": [
+          {
+            "type": "featureFlag",
+            "name": "FeatureFlag.UsePrograms",
+            "scope": "Organization",
+            "required": true,
+            "expression": "CanUseProgramFeatureFlagAsync"
+          },
+          {
+            "type": "rightId",
+            "name": "RightId.Programs.Create",
+            "scope": "workspace",
+            "required": true
+          }
+        ]
+      },
+      "request": {
+        "bodyType": "CreateActiveProgramRequest",
+        "contentType": "application/json",
+        "fields": [
+          {
+            "name": "name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "orderedExperienceIds",
+            "type": "List<string>",
+            "required": true
+          },
+          {
+            "name": "enforceCompletionOrder",
+            "type": "bool",
+            "required": true
+          },
+          {
+            "name": "userIdsToAssign",
+            "type": "List<string>",
+            "required": true
+          },
+          {
+            "name": "certification",
+            "type": "ProgramCertificationRequest",
+            "required": false,
+            "children": [
+              {
+                "name": "isEnabled",
+                "type": "bool",
+                "required": null
+              },
+              {
+                "name": "validityInDays",
+                "type": "int",
+                "required": false
+              }
+            ]
+          },
+          {
+            "name": "communication",
+            "type": "ProgramCommunicationRequest",
+            "required": false,
+            "children": [
+              {
+                "name": "enableEmailNotifications",
+                "type": "bool",
+                "required": null
+              },
+              {
+                "name": "isLearnerSessionReportByEmailEnabled",
+                "type": "bool",
+                "required": null
+              },
+              {
+                "name": "reportEmailCcRecipients",
+                "type": "List<string>",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "type": "ProgramResponse",
+        "variant": "ActiveProgramResponse"
+      },
+      "errors": [
+        {
+          "status": 403,
+          "reason": "Missing feature flag or create right"
+        }
+      ]
+    }
+  ]
+}

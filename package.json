@@ -1,0 +1,13 @@
+{
+  "name": "updraw-api-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render:example": "node bin/render-api-overview.mjs examples/programs-api.example.json --formats all --out out --name programs-api",
+    "render:html": "node bin/render-api-overview.mjs examples/programs-api.example.json --formats html --out out --name programs-api",
+    "render:md": "node bin/render-api-overview.mjs examples/programs-api.example.json --formats md --out out --name programs-api",
+    "render:svg": "node bin/render-api-overview.mjs examples/programs-api.example.json --formats svg --out out --name programs-api",
+    "check": "node bin/render-api-overview.mjs examples/programs-api.example.json --formats html,md,svg --out out --name programs-api-check"
+  }
+}
